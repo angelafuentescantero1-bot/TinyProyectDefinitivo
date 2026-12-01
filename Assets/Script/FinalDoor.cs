@@ -9,8 +9,6 @@ public class FinalDoor : MonoBehaviour
     [SerializeField] float messageDuration = 3f;
 
     [Header("Victoria")]
-    [SerializeField] bool isFinalGate = false;
-    [SerializeField] GameObject winPanel;
     [SerializeField] TMP_Text winText;
 
     void Start()
@@ -18,8 +16,8 @@ public class FinalDoor : MonoBehaviour
         if (lockedMessageText != null)
             lockedMessageText.SetActive(false);
 
-        if (winPanel != null)
-            winPanel.SetActive(false);
+        if (winText != null)
+            winText.gameObject.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -44,18 +42,7 @@ public class FinalDoor : MonoBehaviour
             if (scoreBoardManager != null)
                 scoreBoardManager.SaveScore();
 
-            if (isFinalGate)
-            {
-                Win(GameSceneManager.Instance.robotsEliminated);
-            }
-            else
-            {
-                PlayerCollisionManager playerCollisionManager =
-                    FindAnyObjectByType<PlayerCollisionManager>();
-
-                if (playerCollisionManager != null)
-                    playerCollisionManager.LoadNextLevel();
-            }
+            Win();
         }
         else
         {
@@ -63,16 +50,15 @@ public class FinalDoor : MonoBehaviour
         }
     }
 
-    void Win(int robotsEliminated)
+    void Win()
     {
-        if (winPanel != null)
-            winPanel.SetActive(true);
+        if (lockedMessageText != null)
+            lockedMessageText.SetActive(false);
 
         if (winText != null)
         {
-            winText.text =
-                "WIN!\n\n" +
-                "Enemigos eliminados: " + robotsEliminated;
+            winText.gameObject.SetActive(true);
+            winText.text = "WIN!";
         }
 
         Time.timeScale = 0f;
